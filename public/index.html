@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信管班级树洞 | 匿名留言板</title><!-- 引入外部样式表 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <h1>🌲 zx版树洞</h1>
+                <p class="subtitle">说出你的心里话</p>
+            </div>
+            <div class="app-section">
+                <div class="app-title">应用 ▾</div>
+                <div class="app-list">
+                    <div class="app-item" id="unemploymentCalc">失业金计算器</div>
+                    <div class="app-item">网易新闻</div>
+                    <div class="app-item">网易彩票</div>
+                    <div class="app-item">网易严选</div>
+                    <div class="app-item">邮箱大师</div>
+                    <div class="app-item">网易云课堂</div>
+                </div>
+            </div>
+            <div class="charge-section">
+                <button id="chargeBtn" class="charge-btn">⚡ 充电</button>
+                <span id="chargeCount" class="charge-count">0人充电</span>
+            </div>
+        </div>
+    </header>
+    <!-- 主体内容区 -->
+    <main class="container">
+        <!-- 左侧/上方：发布框 -->
+        <section class="input-card">
+            <div class="card-header">
+                <h3>📝 我要留言</h3>
+            </div>
+            <div class="card-body"><input type="text" id="nicknameInput" placeholder="请输入昵称（可选，支持匿名）" maxlength="20"
+                    style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem;">
+                <textarea id="msgInput" placeholder="说出你的心里话..." maxlength="200"></textarea>
+                <div class="action-bar"><span id="charCount">0/200</span><button id="sendBtn" class="btn-primary">发送留言
+                        🚀</button></div>
+            </div>
+        </section>
+        <!-- 列表区：展示留言 -->
+        <section class="message-area">
+            <div class="list-header">
+                <h2>最新动态</h2><span class="refresh-tip">自动同步中...</span>
+            </div><!-- 这里是 JS 动态插入留言的地方 -->
+            <ul id="msgList" class="message-list">
+                <li class="message-card">
+                    <div class="msg-content">你好，世界！</div>
+                    <div class="msg-meta">
+                        <span class="time">2023/11/26 10:00</span>
+                        <button class="btn-delete">删除</button>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="back-to-top" title="返回顶部">
+        ↑
+    </button>
+    <!-- 失业金计算器模态框 -->
+    <div id="unemploymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>失业金计算器</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- 地区选择 -->
+                <div class="form-group">
+                    <label for="region">地区:</label>
+                    <select id="region">
+                        <option value="hangzhou">杭州</option>
+                    </select>
+                </div>
+
+                <!-- 累计缴费年限 -->
+                <div class="form-group">
+                    <label for="totalPaymentYears">累计缴费年限 (年):</label>
+                    <input type="number" id="totalPaymentYears" placeholder="请输入累计缴费年限" min="0" step="0.1">
+                </div>
+
+                <!-- 领取条件说明 -->
+                <div class="eligibility-info">
+                    <h4>领取条件（需同时满足）</h4>
+                    <ul>
+                        <li>累计缴费满 1 年：缴费年限可跨单位累计，补缴年限通常不计入。</li>
+                        <li>非本人意愿中断就业：包括裁员、公司倒闭、合同到期单位不续签等（主动辞职不符合）。</li>
+                        <li>办理失业登记 + 有求职意愿：需通过杭州人社 APP / 线下窗口完成登记。</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <button id="calculateBtn" class="btn-primary">计算失业金</button>
+                </div>
+                <div class="result" id="result"></div>
+
+                <!-- 规则表格显示/隐藏 -->
+                <div class="rule-section">
+                    <button id="ruleBtn" class="btn-secondary">查看领取月数规则</button>
+                    <div id="ruleTable" class="rule-table hidden">
+                        <h4>失业保险金领取月数与累计缴费年限关系</h4>
+                        <table>
+                            <tr>
+                                <th>累计缴费年限</th>
+                                <th>最长领取时间（月）</th>
+                            </tr>
+                            <tr>
+                                <td>1年以上、5年以下</td>
+                                <td>12个月</td>
+                            </tr>
+                            <tr>
+                                <td>5年以上、10年以下</td>
+                                <td>18个月</td>
+                            </tr>
+                            <tr>
+                                <td>10年以上</td>
+                                <td>24个月</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部版权 -->
+    <footer>
+        <p>&copy; 239210132张现try</p>
+        <hr>
+        <p>&copy; 2023 信管系《Web开发技术》课程实践项目</p>
+    </footer>
+    <!-- 引入脚本 -->
+    <script src="script.js"></script>
+</body>
+
+</html>
